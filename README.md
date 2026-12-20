@@ -54,7 +54,7 @@ With the service running, `./scripts/demo.sh` registers one token of each kind, 
 1. Register a document token, a DNS token and a cloud credential
   document token : http://localhost:5080/t/tkmjsfoa34e5upvacxqplh
   dns token      : tkbgomxsvmsi7hmgqfo3tq.canary.test
-  cloud key      : AKIASAXRU6HQE7G57L3A / 0AQWFItZBmYo5YaQOQI752HF3IQgJqJJLfRodTvh
+  cloud key      : AKIA7L3A... / ...Tvh    (generated locally, shown truncated)
 
 2. An automated fetcher opens the document
   http 200
@@ -81,6 +81,10 @@ With the service running, `./scripts/demo.sh` registers one token of each kind, 
   case_ffa7651b720cdff4 valid entries=5 head=d5b5a407faa1267d...
   case_c42174ad774d20f5 valid entries=2 head=12efb88ecb82356b...
 ```
+
+Sharak issues that key pair itself: `TokenFactory` mints the access key id and secret when a
+cloud token is registered, and there is no provider account behind them. The worked example
+shows them truncated, and the full values stay in the local database the demo created.
 
 The same flow by hand, one step at a time:
 
