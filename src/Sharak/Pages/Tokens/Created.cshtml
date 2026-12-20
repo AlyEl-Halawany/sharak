@@ -1,0 +1,36 @@
+@page
+@model Sharak.Pages.Tokens.CreatedModel
+@{
+    ViewData["Title"] = "Token created";
+}
+
+<h1>Token created</h1>
+<p class="lead">This is the only time the material is shown. Copy it now; the service stores only a hash of the secret.</p>
+
+<table>
+    <tr><th>Field</th><th>Value</th></tr>
+    <tr><td>Token id</td><td class="mono">@Model.TokenId</td></tr>
+    <tr><td>Type</td><td>@Model.Kind</td></tr>
+    <tr><td>Artifact</td><td class="mono">@Model.Artifact</td></tr>
+    @if (!string.IsNullOrEmpty(Model.AccessKey))
+    {
+        <tr><td>Access key id</td><td class="mono">@Model.AccessKey</td></tr>
+        <tr><td>Secret access key</td><td class="mono">@Model.Secret</td></tr>
+    }
+</table>
+
+<h2>Next step</h2>
+@if (Model.Kind == "dns")
+{
+    <pre>dig @@127.0.0.1 -p 5353 @Model.Artifact A +short</pre>
+}
+else if (Model.Kind == "cloud")
+{
+    <pre>curl -s -o /dev/null -w "%{http_code}\n" -H "Authorization: AWS4-HMAC-SHA256 Credential=@Model.AccessKey/20261220/us-east-1/sts/aws4_request, SignedHeaders=host, Signature=deadbeef" "http://localhost:5080/sts?Action=GetCallerIdentity"</pre>
+}
+else
+{
+    <pre>curl -s -o /dev/null -w "%{http_code}\n" -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0 Safari/537.36" @Model.Artifact</pre>
+}
+
+<p><a href="/Tokens">&larr; All tokens</a></p>

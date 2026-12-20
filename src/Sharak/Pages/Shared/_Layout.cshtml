@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@ViewData["Title"] - Sharak</title>
+    <style>
+        :root { color-scheme: light; }
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1b1f24; background: #f6f7f9; }
+        header { background: #14181d; color: #e8eaed; padding: .9rem 1.5rem; display: flex; align-items: center; gap: 1.5rem; }
+        header .brand { font-weight: 700; letter-spacing: .04em; }
+        header nav a { color: #b9c0c8; text-decoration: none; margin-right: 1.1rem; font-size: .93rem; }
+        header nav a:hover { color: #fff; }
+        main { max-width: 68rem; margin: 1.6rem auto 4rem; padding: 0 1.5rem; }
+        h1 { font-size: 1.45rem; margin: 0 0 .3rem; }
+        h2 { font-size: 1.1rem; margin: 2rem 0 .6rem; }
+        p.lead { color: #525a63; margin: 0 0 1.4rem; }
+        .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .9rem; margin: 1.2rem 0 1.8rem; }
+        .card { background: #fff; border: 1px solid #dfe3e8; border-radius: 8px; padding: .9rem 1rem; }
+        .card .n { font-size: 1.6rem; font-weight: 700; }
+        .card .k { color: #5c6570; font-size: .82rem; text-transform: uppercase; letter-spacing: .05em; }
+        table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #dfe3e8; border-radius: 8px; overflow: hidden; }
+        th, td { text-align: left; padding: .55rem .7rem; border-bottom: 1px solid #eef1f4; font-size: .88rem; vertical-align: top; }
+        th { background: #f0f3f6; font-weight: 600; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: #4a535c; }
+        tr:last-child td { border-bottom: none; }
+        code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .82rem; }
+        .tag { display: inline-block; padding: .1rem .45rem; border-radius: 4px; font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+        .critical { background: #7a1220; color: #fff; }
+        .high { background: #b3402a; color: #fff; }
+        .medium { background: #a8760b; color: #fff; }
+        .low { background: #3f6b4f; color: #fff; }
+        .open { background: #1f5c8b; color: #fff; }
+        .acknowledged { background: #6a5aa8; color: #fff; }
+        .closed { background: #566069; color: #fff; }
+        .ok { background: #e3f2e7; border: 1px solid #b9dcc3; color: #1f5b33; padding: .6rem .8rem; border-radius: 6px; }
+        .bad { background: #fbe6e6; border: 1px solid #eec3c3; color: #7a1c1c; padding: .6rem .8rem; border-radius: 6px; }
+        form.inline { display: inline; }
+        button { font: inherit; padding: .35rem .8rem; border-radius: 6px; border: 1px solid #b9c0c8; background: #fff; cursor: pointer; }
+        button.primary { background: #14181d; color: #fff; border-color: #14181d; }
+        label { display: block; font-size: .85rem; margin: .8rem 0 .25rem; color: #38414a; }
+        input[type=text], select, textarea { width: 100%; max-width: 34rem; padding: .45rem .55rem; border: 1px solid #c7ced6; border-radius: 6px; font: inherit; }
+        pre { background: #fff; border: 1px solid #dfe3e8; border-radius: 6px; padding: .7rem; overflow-x: auto; font-size: .8rem; }
+        .muted { color: #6b747d; }
+        details summary { cursor: pointer; color: #1f5c8b; }
+    </style>
+</head>
+<body>
+<header>
+    <span class="brand">SHARAK</span>
+    <nav>
+        <a href="/">Dashboard</a>
+        <a href="/Cases">Cases</a>
+        <a href="/Tokens">Tokens</a>
+        <a href="/Alerts">Alerts</a>
+    </nav>
+</header>
+<main>
+    @RenderBody()
+</main>
+</body>
+</html>

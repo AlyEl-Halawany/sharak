@@ -1,0 +1,25 @@
+@page
+@model Sharak.Pages.Tokens.NewModel
+@{
+    ViewData["Title"] = "Register a token";
+}
+
+<h1>Register a token</h1>
+<p class="lead">Pick the shape that fits where you are planting it. The label is what an analyst reads first, so name the document or system it belongs to.</p>
+
+<form method="post">
+    <label for="kind">Token type</label>
+    <select id="kind" name="Kind">
+        <option value="url">URL or document token</option>
+        <option value="dns">DNS token</option>
+        <option value="cloud">Cloud credential</option>
+    </select>
+
+    <label for="label">Label</label>
+    <input id="label" type="text" name="Label" placeholder="Finance shared drive, supplier onboarding pack" required>
+
+    <label for="memo">Memo (optional)</label>
+    <textarea id="memo" name="Memo" rows="3" placeholder="Where exactly it was planted, who has access, when it should be retired"></textarea>
+
+    <p><button class="primary" type="submit">Create</button></p>
+</form>

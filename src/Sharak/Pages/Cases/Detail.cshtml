@@ -1,0 +1,96 @@
+@page "/Cases/{id}"
+@model Sharak.Pages.Cases.DetailModel
+@{ var c = Model.Case!; }
+@{
+    ViewData["Title"] = Model.Case?.Id ?? "Case";
+}
+
+<p class="muted"><a href="/Cases">&larr; All cases</a></p>
+<h1>@c.Title</h1>
+<p>
+    <span class="tag @c.Severity">@c.Severity</span>
+    <span class="tag @c.Status">@c.Status</span>
+    <span class="mono muted">@c.Id</span>
+</p>
+@if (Model.Current is not null)
+{
+    <p class="lead">
+        Strongest classification so far: <strong>@Model.Current.Classification</strong> at confidence @Model.Current.Confidence,
+        from <span class="mono">@Model.Current.SourceIp</span> (@Model.Current.Occurrences occurrence(s) on the @(Model.Current.Stage ?? "hit") stage).
+    </p>
+}
+<p class="muted">At open: @c.Summary</p>
+
+<div class="cards">
+    <div class="card"><div class="n">@c.HitCount</div><div class="k">Hits attached</div></div>
+    <div class="card"><div class="n">@c.DistinctTokens</div><div class="k">Distinct tokens from source</div></div>
+    <div class="card"><div class="n">@Model.Evidence.Count</div><div class="k">Evidence entries</div></div>
+    <div class="card"><div class="n">@c.CreatedAt.ToString("HH:mm")</div><div class="k">Opened (UTC)</div></div>
+</div>
+
+@if (c.Status != "closed")
+{
+    <form method="post" class="inline">
+        <button type="submit" asp-page-handler="Acknowledge" asp-route-id="@c.Id">Acknowledge</button>
+    </form>
+    <form method="post" class="inline">
+        <button type="submit" asp-page-handler="Close" asp-route-id="@c.Id" class="primary">Close and seal</button>
+    </form>
+}
+
+<h2>Evidence integrity</h2>
+@if (Model.Verification.Valid)
+{
+    <p class="ok">
+        Chain verified: @Model.Verification.Entries entries, head <span class="mono">@Model.Verification.Head[..16]&hellip;</span>
+        @if (Model.Verification.SealRoot is not null)
+        {
+            <span>, seal matches</span>
+        }
+    </p>
+}
+else
+{
+    <p class="bad">
+        Chain verification failed at entry @Model.Verification.FailureSeq: @Model.Verification.Failure.
+        Treat this case as tampered until the database is restored from a trusted copy.
+    </p>
+}
+
+<h2>Hits</h2>
+<table>
+    <tr><th>First seen</th><th>Stage</th><th>Source</th><th>User agent</th><th>Classification</th><th>Confidence</th><th>Severity</th><th>Count</th></tr>
+    @foreach (var hit in Model.Hits)
+    {
+        <tr>
+            <td class="muted">@hit.FirstSeenAt.ToString("yyyy-MM-dd HH:mm:ss")</td>
+            <td>@(hit.Stage ?? "hit")</td>
+            <td class="mono">@hit.SourceIp</td>
+            <td class="mono">@(string.IsNullOrEmpty(hit.UserAgent) ? "-" : hit.UserAgent)</td>
+            <td>@hit.Classification</td>
+            <td>@hit.Confidence</td>
+            <td><span class="tag @hit.Severity">@hit.Severity</span></td>
+            <td>@hit.Occurrences</td>
+        </tr>
+    }
+</table>
+
+<h2>Evidence chain</h2>
+<table>
+    <tr><th>#</th><th>Kind</th><th>Recorded</th><th>Hash</th><th>Payload</th></tr>
+    @foreach (var entry in Model.Evidence)
+    {
+        <tr>
+            <td>@entry.Seq</td>
+            <td>@entry.Kind</td>
+            <td class="muted">@entry.CreatedAt.ToString("HH:mm:ss")</td>
+            <td class="mono">@entry.Hash[..12]&hellip;</td>
+            <td>
+                <details>
+                    <summary>payload</summary>
+                    <pre>@entry.Payload</pre>
+                </details>
+            </td>
+        </tr>
+    }
+</table>

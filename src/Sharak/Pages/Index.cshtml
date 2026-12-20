@@ -1,0 +1,74 @@
+@page
+@model Sharak.Pages.IndexModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h1>Canary token service</h1>
+<p class="lead">Tokens are planted in documents, DNS names and cloud key material. A use becomes a hit, hits from one source become a case, and every case carries an evidence chain.</p>
+
+<div class="cards">
+    <div class="card"><div class="n">@Model.ActiveTokens</div><div class="k">Active tokens</div></div>
+    <div class="card"><div class="n">@Model.OpenCases</div><div class="k">Open cases</div></div>
+    <div class="card"><div class="n">@Model.CriticalCases</div><div class="k">High or critical</div></div>
+    <div class="card"><div class="n">@Model.HitsToday</div><div class="k">Hits in 24h</div></div>
+    <div class="card"><div class="n">@Model.DnsPort</div><div class="k">DNS port</div></div>
+</div>
+
+<h2>Evidence chain</h2>
+@if (Model.ChainIntact)
+{
+    <p class="ok">Every case chain verified against its recorded seal. @Model.ChainSummary</p>
+}
+else
+{
+    <p class="bad">Chain verification failed. @Model.ChainSummary</p>
+}
+
+<h2>Open cases</h2>
+@if (Model.Cases.Count == 0)
+{
+    <p class="muted">No cases yet. Register a token, then trigger it.</p>
+}
+else
+{
+    <table>
+        <tr><th>Severity</th><th>Case</th><th>Source</th><th>Hits</th><th>Status</th><th>Updated</th></tr>
+        @foreach (var row in Model.Cases)
+        {
+            <tr>
+                <td><span class="tag @row.Severity">@row.Severity</span></td>
+                <td><a href="/Cases/@row.Id">@row.Title</a></td>
+                <td class="mono">@row.SourceKey</td>
+                <td>@row.HitCount</td>
+                <td><span class="tag @row.Status">@row.Status</span></td>
+                <td class="muted">@row.UpdatedAt.ToString("yyyy-MM-dd HH:mm:ss") UTC</td>
+            </tr>
+        }
+    </table>
+}
+
+<h2>Recent hits</h2>
+@if (Model.Hits.Count == 0)
+{
+    <p class="muted">No hits recorded.</p>
+}
+else
+{
+    <table>
+        <tr><th>When</th><th>Token</th><th>Kind</th><th>Source</th><th>Classification</th><th>Confidence</th><th>Severity</th><th>Count</th></tr>
+        @foreach (var hit in Model.Hits)
+        {
+            <tr>
+                <td class="muted">@hit.LastSeenAt.ToString("HH:mm:ss")</td>
+                <td class="mono">@hit.TokenId</td>
+                <td>@hit.Kind</td>
+                <td class="mono">@hit.SourceKey</td>
+                <td>@hit.Classification</td>
+                <td>@hit.Confidence</td>
+                <td><span class="tag @hit.Severity">@hit.Severity</span></td>
+                <td>@hit.Occurrences</td>
+            </tr>
+        }
+    </table>
+}

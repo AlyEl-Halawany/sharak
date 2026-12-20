@@ -1,0 +1,42 @@
+@page
+@model Sharak.Pages.Cases.IndexModel
+@{
+    ViewData["Title"] = "Cases";
+}
+
+<h1>Cases</h1>
+<p class="lead">One case per token and source, or one campaign case when a single source touches several tokens.</p>
+
+<form method="get">
+    <label for="status">Filter</label>
+    <select id="status" name="status" onchange="this.form.submit()">
+        <option value="" selected="@(string.IsNullOrEmpty(Model.Status))">All</option>
+        <option value="open" selected="@(Model.Status == "open")">Open</option>
+        <option value="acknowledged" selected="@(Model.Status == "acknowledged")">Acknowledged</option>
+        <option value="closed" selected="@(Model.Status == "closed")">Closed</option>
+    </select>
+</form>
+
+@if (Model.Cases.Count == 0)
+{
+    <p class="muted">Nothing matches.</p>
+}
+else
+{
+    <table>
+        <tr><th>Severity</th><th>Title</th><th>Kind</th><th>Source</th><th>Hits</th><th>Tokens</th><th>Status</th><th>Updated</th></tr>
+        @foreach (var row in Model.Cases)
+        {
+            <tr>
+                <td><span class="tag @row.Severity">@row.Severity</span></td>
+                <td><a href="/Cases/@row.Id">@row.Title</a></td>
+                <td>@row.Kind</td>
+                <td class="mono">@row.SourceKey</td>
+                <td>@row.HitCount</td>
+                <td>@row.DistinctTokens</td>
+                <td><span class="tag @row.Status">@row.Status</span></td>
+                <td class="muted">@row.UpdatedAt.ToString("yyyy-MM-dd HH:mm:ss")</td>
+            </tr>
+        }
+    </table>
+}

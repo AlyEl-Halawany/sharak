@@ -1,0 +1,29 @@
+@page
+@model Sharak.Pages.Alerts.IndexModel
+@{
+    ViewData["Title"] = "Alerts";
+}
+
+<h1>Alerts</h1>
+<p class="lead">One alert per case open and per severity escalation. Delivery is a webhook when one is configured, otherwise the row is the record.</p>
+
+@if (Model.Alerts.Count == 0)
+{
+    <p class="muted">No alerts.</p>
+}
+else
+{
+    <table>
+        <tr><th>When</th><th>Severity</th><th>Message</th><th>Delivered</th><th>Note</th></tr>
+        @foreach (var alert in Model.Alerts)
+        {
+            <tr>
+                <td class="muted">@alert.CreatedAt.ToString("yyyy-MM-dd HH:mm:ss")</td>
+                <td><span class="tag @alert.Severity">@alert.Severity</span></td>
+                <td><a href="/Cases/@alert.CaseId">@alert.Message</a></td>
+                <td>@(alert.Delivered ? "yes" : "no")</td>
+                <td class="muted">@(alert.DeliveryNote ?? "-")</td>
+            </tr>
+        }
+    </table>
+}

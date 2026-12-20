@@ -1,0 +1,32 @@
+@page
+@model Sharak.Pages.Tokens.IndexModel
+@{
+    ViewData["Title"] = "Tokens";
+}
+
+<h1>Tokens</h1>
+<p class="lead">A token is the thing an operator plants. The secret material is shown once, at creation, and never again.</p>
+
+<p><a href="/Tokens/New"><button class="primary" type="button">Register a token</button></a></p>
+
+@if (Model.Tokens.Count == 0)
+{
+    <p class="muted">No tokens registered yet.</p>
+}
+else
+{
+    <table>
+        <tr><th>Id</th><th>Kind</th><th>Label</th><th>Access key</th><th>Active</th><th>Created</th></tr>
+        @foreach (var token in Model.Tokens)
+        {
+            <tr>
+                <td class="mono">@token.Id</td>
+                <td>@token.Kind.ToWire()</td>
+                <td>@token.Label</td>
+                <td class="mono">@(token.AccessKeyId ?? "-")</td>
+                <td>@(token.Active ? "yes" : "no")</td>
+                <td class="muted">@token.CreatedAt.ToString("yyyy-MM-dd HH:mm")</td>
+            </tr>
+        }
+    </table>
+}
