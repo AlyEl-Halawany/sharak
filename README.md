@@ -189,6 +189,16 @@ docs/
   limitations.md   what this design does not do
 ```
 
+## Analyst view
+
+The dashboard shows token counts, open cases, the evidence verification result for every case, and recent hits with their classification and confidence.
+
+![Dashboard](docs/images/dashboard.png)
+
+A case carries its hits, the strongest classification seen, and the evidence chain with the verification result. Closing the case seals the chain.
+
+![Case detail](docs/images/case-detail.png)
+
 ## Further reading
 
 - [docs/architecture.md](docs/architecture.md)
